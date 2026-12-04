@@ -1,0 +1,31 @@
+name: Release deployment
+run-name: Release / ${{ github.ref_name }}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+jobs:
+  generate-release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "release ${{ github.ref_name }} (créée par ReleaseKit ; chez Garance, garance-workflow/release-creation.yml)"
+
+  deploy-uat:
+    needs: generate-release
+    runs-on: ubuntu-latest
+    environment: uat
+    steps:
+      - run: echo "déployé en UAT ${{ github.ref_name }} (bac à sable, rien de réel)"
+
+  deploy-prod:
+    needs: deploy-uat
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "déployé en production ${{ github.ref_name }} (bac à sable, rien de réel)"
