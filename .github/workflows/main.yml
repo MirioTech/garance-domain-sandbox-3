@@ -1,0 +1,13 @@
+name: Main deployment
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-test:
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - run: echo "déployé en test sur $GITHUB_SHA (bac à sable, rien de réel)"
